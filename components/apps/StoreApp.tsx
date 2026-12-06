@@ -97,10 +97,10 @@ export function StoreApp() {
   });
 
   return (
-    <div className="flex h-full min-h-0 bg-[#1e1e1e] text-white">
+    <div className="flex h-full min-h-0 bg-[#120e16] text-white">
       {/* Sidebar */}
-      <aside className="hidden w-44 shrink-0 flex-col border-r border-white/8 bg-[#2b2b2b] sm:flex md:w-52">
-        <p className="px-4 py-4 text-sm font-semibold text-white">App Center</p>
+      <aside className="hidden w-44 shrink-0 flex-col border-r border-white/8 bg-[#1a1422] sm:flex md:w-52">
+        <p className="px-4 py-4 text-sm font-semibold text-white">Signal Deck</p>
         <nav className="flex flex-col gap-0.5 px-2">
           {NAV.map((item) => (
             <button
@@ -109,11 +109,11 @@ export function StoreApp() {
               onClick={() => setActive(item.id)}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
                 active === item.id
-                  ? "bg-[#3584e4]/25 text-[#62a0ea]"
+                  ? "bg-[color:var(--accent)]/25 text-[color:var(--highlight)]"
                   : "text-white/70 hover:bg-white/5"
               }`}
             >
-              <span className={active === item.id ? "text-[#62a0ea]" : "text-white/50"}>
+              <span className={active === item.id ? "text-[color:var(--highlight)]" : "text-white/50"}>
                 {item.icon}
               </span>
               {item.label}
@@ -124,7 +124,7 @@ export function StoreApp() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile category strip */}
-        <div className="flex gap-1 overflow-x-auto border-b border-white/8 bg-[#2b2b2b] p-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-1 overflow-x-auto border-b border-white/8 bg-[#1a1422] p-2 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {NAV.map((item) => (
             <button
               key={item.id}
@@ -132,7 +132,7 @@ export function StoreApp() {
               onClick={() => setActive(item.id)}
               className={`shrink-0 rounded-full px-3 py-1.5 text-xs ${
                 active === item.id
-                  ? "bg-[#3584e4] text-white"
+                  ? "bg-[color:var(--accent)] text-[color:var(--accent-fg)]"
                   : "bg-white/8 text-white/70"
               }`}
             >
@@ -143,7 +143,7 @@ export function StoreApp() {
 
         {/* Search */}
         <div className="shrink-0 border-b border-white/8 px-3 py-3 sm:px-5">
-          <div className="flex items-center gap-2 rounded-xl bg-[#3d3d3d] px-3 py-2.5">
+          <div className="flex items-center gap-2 rounded-xl bg-[#2a2233] px-3 py-2.5">
             <SearchIcon />
             <input
               value={query}
