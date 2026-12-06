@@ -7,6 +7,8 @@ import { EditorApp } from "@/components/apps/EditorApp";
 import { StoreApp } from "@/components/apps/StoreApp";
 import { TerminalApp } from "@/components/apps/TerminalApp";
 import { profile } from "@/data/profile";
+import { useGitHubData } from "@/hooks/useGitHubData";
+import type { GitHubPortfolioPayload } from "@/lib/github";
 
 const FILE_SECTIONS = [
   "About Me",
@@ -49,6 +51,7 @@ function FilesApp() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const savedSidebarWidth = useRef(208);
   const sidebarDrag = useRef<{ startX: number; startW: number } | null>(null);
+  const { data: githubData, loading: githubLoading, refresh: refreshGithub } = useGitHubData();
 
   function toggleSidebar() {
     if (sidebarCollapsed) {
@@ -179,10 +182,22 @@ function FilesApp() {
 
       <div className="min-h-0 min-w-0 flex-1 overflow-auto p-3.5 sm:p-6 md:p-8">
         <div key={active} className="files-section-enter">
-          {active === 0 && <AboutSection />}
-          {active === 1 && <ProjectsSection />}
+          {active === 0 && <AboutSection githubData={githubData} />}
+          {active === 1 && (
+            <ProjectsSection
+              githubData={githubData}
+              loading={githubLoading}
+              onRefresh={refreshGithub}
+            />
+          )}
           {active === 2 && <ExperienceSection />}
-          {active === 3 && <ContributionsSection />}
+          {active === 3 && (
+            <ContributionsSection
+              githubData={githubData}
+              loading={githubLoading}
+              onRefresh={refreshGithub}
+            />
+          )}
           {active === 4 && <ContactSection />}
         </div>
       </div>
@@ -190,7 +205,7 @@ function FilesApp() {
   );
 }
 
-function AboutSection() {
+function AboutSection({ githubData }: { githubData: GitHubPortfolioPayload }) {
   return (
     <div className="w-full max-w-3xl space-y-5 sm:space-y-6">
       {/* Profile Header Card */}
@@ -217,23 +232,35 @@ function AboutSection() {
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         <div className="rounded-xl border border-white/8 bg-white/5 p-2.5 sm:p-3">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">LeetCode</span>
-          <p className="mt-1 text-base sm:text-xl font-bold text-[color:var(--highlight)]">250+</p>
+          <p className="mt-1 text-base sm:text-xl font-bold text-[color:var(--highlight)]">
+            {profile.githubStats.leetcodeSolved}
+          </p>
           <span className="text-[10px] text-white/40">Problems Solved</span>
         </div>
         <div className="rounded-xl border border-white/8 bg-white/5 p-2.5 sm:p-3">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">CodeChef</span>
-          <p className="mt-1 text-base sm:text-xl font-bold text-amber-400">2★ (1458)</p>
-          <span className="text-[10px] text-white/40">270+ Problems</span>
+          <p className="mt-1 text-base sm:text-xl font-bold text-amber-400">
+            {profile.githubStats.codechefRating}
+          </p>
+          <span className="text-[10px] text-white/40">{profile.githubStats.codechefSolved} Problems</span>
         </div>
         <div className="rounded-xl border border-white/8 bg-white/5 p-2.5 sm:p-3">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">Open Source</span>
-          <p className="mt-1 text-base sm:text-xl font-bold text-cyan-400">17+ PRs</p>
-          <span className="text-[10px] text-white/40">OSRF & OWASP</span>
+          <p className="mt-1 text-base sm:text-xl font-bold text-cyan-400">
+            {githubData.totalMergedPRs}+ PRs
+          </p>
+          <span className="text-[10px] text-white/40">
+            {githubData.contributions.length} OSS Repos
+          </span>
         </div>
         <div className="rounded-xl border border-white/8 bg-white/5 p-2.5 sm:p-3">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">Academics</span>
-          <p className="mt-1 text-base sm:text-xl font-bold text-purple-400">{profile.cgpa}</p>
-          <span className="text-[10px] text-white/40">B.Tech CGPA</span>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-white/50">GitHub</span>
+          <p className="mt-1 text-base sm:text-xl font-bold text-purple-400">
+            {githubData.user.publicRepos} Repos
+          </p>
+          <span className="text-[10px] text-white/40">
+            {githubData.user.followers} Followers
+          </span>
         </div>
       </div>
 
@@ -264,11 +291,29 @@ function AboutSection() {
   );
 }
 
-function ProjectsSection() {
+function ProjectsSection({
+  githubData,
+  loading,
+  onRefresh,
+}: {
+  githubData: GitHubPortfolioPayload;
+  loading: boolean;
+  onRefresh: () => void;
+}) {
   const [selected, setSelected] = useState<string | null>(null);
   const project = profile.projects.find((p) => p.slug === selected);
+  const curatedUrls = new Set(profile.projects.map((p) => p.github.toLowerCase()));
+  const extraRepos = githubData.repos.filter(
+    (repo) =>
+      !curatedUrls.has(repo.url.toLowerCase()) &&
+      (Boolean(repo.description) || Boolean(repo.homepage)),
+  );
 
   if (project) {
+    const matchedRepo = githubData.repos.find(
+      (r) => r.url.toLowerCase() === project.github.toLowerCase(),
+    );
+
     return (
       <div className="w-full max-w-3xl">
         <button
@@ -285,6 +330,11 @@ function ProjectsSection() {
           {project.liveUrl && (
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
               ● Live Demo
+            </span>
+          )}
+          {matchedRepo && matchedRepo.stars > 0 && (
+            <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-300">
+              ★ {matchedRepo.stars}
             </span>
           )}
         </div>
@@ -332,13 +382,24 @@ function ProjectsSection() {
 
   return (
     <div className="w-full">
-      <div className="mb-4">
-        <h1 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-white sm:text-3xl">
-          Projects
-        </h1>
-        <p className="mt-1 text-xs text-white/50">
-          Click any project to inspect full architecture, tech stack & links
-        </p>
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-white sm:text-3xl">
+            Projects
+          </h1>
+          <p className="mt-1 text-xs text-white/50">
+            Click any project to inspect full architecture, tech stack & links
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={loading}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-medium text-white/75 transition-colors hover:border-[color:var(--accent)]/40 hover:bg-white/10 hover:text-white disabled:opacity-50"
+        >
+          <GitHubIcon />
+          {loading ? "Syncing..." : githubData.live ? "Synced with GitHub" : "Sync GitHub"}
+        </button>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 sm:gap-4">
@@ -359,6 +420,75 @@ function ProjectsSection() {
           </button>
         ))}
       </div>
+
+      {extraRepos.length > 0 && (
+        <div className="mt-8 border-t border-[color:var(--border-subtle)] pt-6">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/55">
+              More Repositories from GitHub
+            </h2>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs font-medium text-[color:var(--highlight)] hover:underline"
+            >
+              View all ({githubData.user.publicRepos}) →
+            </a>
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {extraRepos.slice(0, 6).map((repo) => (
+              <div
+                key={repo.fullName}
+                className="flex flex-col justify-between rounded-xl border border-white/8 bg-white/5 p-3.5 transition-colors hover:border-[color:var(--accent)]/35 hover:bg-white/8"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="truncate text-sm font-semibold text-white hover:text-[color:var(--highlight)] hover:underline"
+                    >
+                      {repo.name}
+                    </a>
+                    {repo.language && (
+                      <span className="shrink-0 rounded-md bg-white/8 px-2 py-0.5 text-[10px] text-white/65">
+                        {repo.language}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1.5 line-clamp-2 text-xs text-white/55">
+                    {repo.description || "Hosted project on GitHub"}
+                  </p>
+                </div>
+                <div className="mt-3 flex items-center gap-3 text-[11px]">
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[color:var(--highlight)] hover:underline"
+                  >
+                    <GitHubIcon />
+                    Repo
+                  </a>
+                  {repo.homepage && (
+                    <a
+                      href={repo.homepage}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-emerald-400 hover:underline"
+                    >
+                      <ExternalIcon />
+                      Live
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -437,9 +567,7 @@ function ExperienceSection() {
       <article className="border-t border-[color:var(--border-subtle)] pt-6">
         <h2 className="text-lg font-semibold text-white sm:text-xl">Education</h2>
         <p className="mt-1 text-sm text-white/70">{profile.college}</p>
-        <p className="text-sm text-white/55">
-          {profile.education} · CGPA {profile.cgpa}
-        </p>
+        <p className="text-sm text-white/55">{profile.education}</p>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-white/55">
           <CalendarIcon />
           {profile.educationYears}
@@ -449,45 +577,78 @@ function ExperienceSection() {
   );
 }
 
-function ContributionsSection() {
+function ContributionsSection({
+  githubData,
+  loading,
+  onRefresh,
+}: {
+  githubData: GitHubPortfolioPayload;
+  loading: boolean;
+  onRefresh: () => void;
+}) {
   return (
     <div className="w-full max-w-4xl">
-      <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-        Open Source Contributions
-      </h1>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            Open Source Contributions
+          </h1>
+          <p className="mt-1 text-xs text-white/55 sm:text-sm">
+            {githubData.totalMergedPRs} merged PRs across {githubData.contributions.length} external repositories
+            {githubData.totalOpenPRs > 0 ? ` · ${githubData.totalOpenPRs} open PRs in review` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onRefresh}
+          disabled={loading}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/75 transition-colors hover:border-[color:var(--accent)]/40 hover:bg-white/10 hover:text-white disabled:opacity-50"
+        >
+          <GitHubIcon />
+          {loading ? "Fetching from GitHub..." : githubData.live ? "Live from GitHub" : "Sync GitHub"}
+        </button>
+      </div>
+
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {profile.contributions.map((item) => (
+        {githubData.contributions.map((item) => (
           <article
             key={item.repo}
-            className="rounded-xl border border-[color:var(--border-subtle)] bg-white/5 p-4"
+            className="flex flex-col justify-between rounded-xl border border-[color:var(--border-subtle)] bg-white/5 p-4 transition-colors hover:border-[color:var(--accent)]/35"
           >
-            <div className="flex items-center gap-2">
-              <GitHubIcon />
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                className="cursor-pointer font-semibold text-white hover:text-[color:var(--highlight)] hover:underline"
-              >
-                {item.repo}
-              </a>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">{item.description}</p>
-            {"prs" in item && Array.isArray(item.prs) ? (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {item.prs.map((pr: { label: string; url: string }) => (
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <GitHubIcon />
                   <a
-                    key={pr.url}
-                    href={pr.url}
+                    href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex cursor-pointer items-center rounded-md border border-[color:var(--accent)]/30 bg-[color:var(--accent)]/10 px-2 py-0.5 text-xs font-medium text-[color:var(--highlight)] transition-colors hover:border-[color:var(--accent)]/60 hover:bg-[color:var(--accent)]/20"
+                    className="cursor-pointer truncate font-semibold text-white hover:text-[color:var(--highlight)] hover:underline"
                   >
-                    {pr.label}
+                    {item.repo}
                   </a>
-                ))}
+                </div>
+                <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                  {item.mergedCount} Merged
+                </span>
               </div>
-            ) : null}
+              <p className="mt-2 text-sm leading-relaxed text-white/60">{item.description}</p>
+              {item.prs.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {item.prs.map((pr) => (
+                    <a
+                      key={pr.url}
+                      href={pr.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex cursor-pointer items-center rounded-md border border-[color:var(--accent)]/30 bg-[color:var(--accent)]/10 px-2 py-0.5 text-xs font-medium text-[color:var(--highlight)] transition-colors hover:border-[color:var(--accent)]/60 hover:bg-[color:var(--accent)]/20"
+                    >
+                      {pr.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
             <a
               href={item.prUrl}
               target="_blank"
@@ -495,11 +656,55 @@ function ContributionsSection() {
               className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[color:var(--highlight)] hover:underline"
             >
               <LinkIcon />
-              View PR{item.prUrl.includes("pulls?") ? "s" : ""}
+              View {item.mergedCount > 1 ? `All ${item.mergedCount} PRs` : "PR"}
             </a>
           </article>
         ))}
       </div>
+
+      {githubData.openContributions.length > 0 && (
+        <div className="mt-7 border-t border-[color:var(--border-subtle)] pt-5">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+            Active Open PRs Under Review
+          </h2>
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {githubData.openContributions.map((group) => (
+              <div
+                key={group.repo}
+                className="rounded-xl border border-white/8 bg-white/5 p-3.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href={group.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="truncate text-sm font-semibold text-white hover:text-[color:var(--highlight)] hover:underline"
+                  >
+                    {group.repo}
+                  </a>
+                  <span className="shrink-0 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                    {group.count} Open
+                  </span>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {group.prs.map((pr) => (
+                    <a
+                      key={pr.url}
+                      href={pr.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={pr.title}
+                      className="inline-flex items-center rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-white/75 transition-colors hover:border-[color:var(--accent)]/40 hover:text-[color:var(--highlight)]"
+                    >
+                      {pr.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -558,8 +763,8 @@ function ContactSection() {
     { label: "Phone", value: profile.phone, href: `tel:${profile.phone}`, action: "Call" },
     { label: "GitHub", value: profile.githubHandle, href: profile.github, action: "View GitHub" },
     { label: "LinkedIn", value: "yash-kumar", href: profile.linkedin, action: "Connect" },
-    { label: "LeetCode", value: "coder-Yash886", href: profile.leetcode, action: "Profile" },
-    { label: "CodeChef", value: "coder_yash886 (2★)", href: profile.codechef, action: "Profile" },
+    { label: "LeetCode", value: "Yk_coder886 (280+)", href: profile.leetcode, action: "Profile" },
+    { label: "CodeChef", value: "yash886 (2★)", href: profile.codechef, action: "Profile" },
   ];
 
   return (
@@ -600,7 +805,7 @@ function ContactSection() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--accent)]/10 p-3.5 sm:p-4">
         <div>
           <p className="text-xs sm:text-sm font-semibold text-white">Looking for Yash's full resume?</p>
-          <p className="text-[11px] text-white/60">Updated with latest projects, OSRF contributions & skills</p>
+          <p className="text-[11px] text-white/60">Updated with latest GitHub projects, open-source PRs & skills</p>
         </div>
         <a
           href={profile.resumeUrl}

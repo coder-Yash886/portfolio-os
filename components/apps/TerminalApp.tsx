@@ -5,7 +5,7 @@ import { profile } from "@/data/profile";
 
 type HistoryLine = { type: "in" | "out"; text: string };
 
-const HOST = `${profile.name.split(" ")[0].toLowerCase()}@yash-portfolio-os`;
+const HOST = `${profile.name.split(" ")[0].toLowerCase()}@signal`;
 
 const COMMANDS: Record<string, (args: string[]) => string> = {
   help: () =>
@@ -16,6 +16,7 @@ const COMMANDS: Record<string, (args: string[]) => string> = {
       "  skills     — tech stack",
       "  projects   — list projects",
       "  experience — work & open source",
+      "  oss        — open source PRs",
       "  contact    — email & socials",
       "  resume     — resume link",
       "  clear      — clear terminal",
@@ -27,6 +28,10 @@ const COMMANDS: Record<string, (args: string[]) => string> = {
   experience: () =>
     profile.experience
       .map((job) => `• ${job.role} @ ${job.org}\n  ${job.period}`)
+      .join("\n"),
+  oss: () =>
+    profile.contributions
+      .map((c) => `• ${c.repo} (${c.mergedCount} merged) — ${c.url}`)
       .join("\n"),
   contact: () =>
     [
@@ -80,11 +85,10 @@ export function TerminalApp() {
 
   return (
     <div
-      className="flex h-full min-h-[200px] flex-col bg-[#300a24] font-[family-name:var(--font-mono)] text-[13px] leading-relaxed text-[#eeeeec] sm:text-sm"
+      className="flex h-full min-h-[200px] flex-col bg-[#100c14] font-[family-name:var(--font-mono)] text-[13px] leading-relaxed text-[#f4efe6] sm:text-sm"
       onClick={() => inputRef.current?.focus()}
     >
-      {/* Ubuntu terminal header */}
-      <div className="flex shrink-0 items-center justify-between border-b border-black/25 bg-[#2c001e] px-3 py-1.5">
+      <div className="flex shrink-0 items-center justify-between border-b border-[color:var(--highlight)]/15 bg-[#18131f] px-3 py-1.5">
         <span className="truncate text-xs text-white/80 sm:text-sm">{HOST}</span>
         <div className="flex shrink-0 items-center gap-2 text-white/50">
           <button type="button" aria-label="Search" className="hover:text-white/80">
@@ -133,11 +137,11 @@ export function TerminalApp() {
       </div>
 
       {/* Quick command buttons for mobile & desktop */}
-      <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-t border-black/30 bg-[#250019]/90 px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-t border-white/10 bg-[#18131f]/90 px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <span className="text-[10px] font-semibold uppercase tracking-wider text-white/35 shrink-0">
           Run:
         </span>
-        {["help", "projects", "skills", "experience", "contact", "clear"].map((cmd) => (
+        {["help", "projects", "skills", "experience", "oss", "contact", "clear"].map((cmd) => (
           <button
             key={cmd}
             type="button"
@@ -158,9 +162,9 @@ export function TerminalApp() {
 function Prompt() {
   return (
     <>
-      <span className="text-[#33d17a]">{HOST}</span>
+      <span className="text-[color:var(--highlight)]">{HOST}</span>
       <span className="text-white">:</span>
-      <span className="text-[#33d17a]">~</span>
+      <span className="text-[color:var(--accent)]">~</span>
       <span className="text-white">$ </span>
     </>
   );

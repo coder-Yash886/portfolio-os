@@ -107,9 +107,9 @@ export function BrowserApp() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#202124] text-[#e8eaed]">
+    <div className="flex h-full min-h-0 flex-col bg-[#100e16] text-[#f4efe6]">
       {/* Tab strip */}
-      <div className="flex shrink-0 items-end gap-0.5 bg-[#202124] px-1 pt-1">
+      <div className="flex shrink-0 items-end gap-0.5 bg-[#100e16] px-1 pt-1">
         {tabs.map((tab) => {
           const isActive = tab.id === activeId;
           return (
@@ -119,7 +119,7 @@ export function BrowserApp() {
               onClick={() => selectTab(tab)}
               className={`group flex max-w-[180px] min-w-[100px] flex-1 items-center gap-1.5 rounded-t-lg px-2 py-1.5 text-xs sm:max-w-[220px] sm:px-3 sm:text-sm ${
                 isActive
-                  ? "bg-[#35363a] text-white"
+                  ? "bg-[#221c2c] text-white"
                   : "bg-transparent text-white/60 hover:bg-white/5"
               }`}
             >
@@ -153,7 +153,7 @@ export function BrowserApp() {
       </div>
 
       {/* Toolbar */}
-      <div className="flex shrink-0 items-center gap-1 border-b border-black/30 bg-[#35363a] px-2 py-1.5 sm:gap-2 sm:px-3">
+      <div className="flex shrink-0 items-center gap-1 border-b border-white/10 bg-[#1a1522] px-2 py-1.5 sm:gap-2 sm:px-3">
         <div className="flex items-center gap-0.5 sm:gap-1">
           <ToolbarBtn label="Back" disabled>
             <BackIcon />
@@ -170,7 +170,7 @@ export function BrowserApp() {
         </div>
 
         <form
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#202124] px-3 py-1.5 sm:px-4"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-[#100e16] px-3 py-1.5 sm:px-4"
           onSubmit={(e) => {
             e.preventDefault();
             navigate(address || START_URL);
@@ -180,7 +180,7 @@ export function BrowserApp() {
           <input
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            placeholder="Search Google or enter a URL"
+            placeholder="Search the field or enter a URL"
             className="min-w-0 flex-1 bg-transparent text-xs text-white/90 outline-none placeholder:text-white/30 sm:text-sm"
             spellCheck={false}
           />
@@ -203,7 +203,7 @@ export function BrowserApp() {
       </div>
 
       {/* Page */}
-      <div className="relative min-h-0 flex-1 bg-[#202124]">
+      <div className="relative min-h-0 flex-1 bg-[#100e16]">
         {active.url === START_URL ? (
           <StartPage onNavigate={navigate} onOpenExternal={openExternal} />
         ) : canEmbedInFrame(active.url) ? (
@@ -303,7 +303,7 @@ function ExternalPage({
       <button
         type="button"
         onClick={onOpen}
-        className="cursor-pointer rounded-full bg-[#8ab4f8] px-6 py-2.5 text-sm font-medium text-[#202124] transition-opacity hover:opacity-90"
+        className="cursor-pointer rounded-full bg-[color:var(--accent)] px-6 py-2.5 text-sm font-medium text-[color:var(--accent-fg)] transition-opacity hover:opacity-90"
       >
         Open {title || hostname}
       </button>
@@ -361,8 +361,8 @@ function GlobeIcon() {
 function ChromeTabIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden className="shrink-0">
-      <circle cx="12" cy="12" r="10" fill="#4285F4" />
-      <circle cx="12" cy="12" r="4" fill="#fff" />
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="#f6c445" strokeWidth="2" />
+      <path d="M3 8h18" stroke="#ff5a1f" strokeWidth="2" />
     </svg>
   );
 }

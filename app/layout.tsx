@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono, Sora } from "next/font/google";
+import { Outfit, JetBrains_Mono, Syne } from "next/font/google";
 import "./globals.css";
 
 const body = Outfit({
@@ -7,10 +7,10 @@ const body = Outfit({
   subsets: ["latin"],
 });
 
-const display = Sora({
+const display = Syne({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const mono = JetBrains_Mono({
