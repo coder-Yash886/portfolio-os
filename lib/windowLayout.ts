@@ -63,7 +63,7 @@ export function getWindowLayout(app: AppDefinition) {
   const width = Math.min(Math.max(targetW, app.minSize.width), maxW);
   const height = Math.min(Math.max(targetH, app.minSize.height), maxH);
   
-  // Keep windows left so the right-side identity poster stays visible.
+  // Position on the left side so the right side artwork (character & car) is completely visible!
   const x = isTablet ? Math.max(leftPad, Math.round((vw - width) / 2)) : leftPad + 12;
   const y = Math.max(TOP_BAR + 16, Math.round((vh - height) / 2 - 12));
 

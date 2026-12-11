@@ -112,9 +112,11 @@ export function WindowFrame({ window: win, children }: Props) {
       role="dialog"
       aria-label={win.title}
       onMouseDown={() => focusWindow(win.id)}
-      className={`signal-window pointer-events-auto absolute flex flex-col overflow-hidden shadow-2xl transition-[box-shadow] border ${
+      className={`pointer-events-auto absolute flex flex-col overflow-hidden shadow-2xl transition-[box-shadow] ${
+        isMobile ? "rounded-2xl" : "rounded-xl"
+      } border ${
         isFocused
-          ? "border-[color:var(--highlight)]/45 shadow-[0_24px_80px_rgba(0,0,0,0.72)]"
+          ? "border-[color:var(--accent)]/30 shadow-[0_24px_80px_rgba(0,0,0,0.7)] ring-1 ring-[color:var(--accent)]/20"
           : "border-[color:var(--border-subtle)] opacity-[0.97]"
       } bg-[color:var(--window)] backdrop-blur-xl`}
       style={style}
@@ -127,11 +129,11 @@ export function WindowFrame({ window: win, children }: Props) {
           isMobile ? "h-11 cursor-default" : "h-10 cursor-grab active:cursor-grabbing"
         }`}
       >
-        <div className="flex min-w-0 items-center gap-2 font-[family-name:var(--font-mono)] text-[11px] font-semibold tracking-[0.16em] text-white/95 uppercase sm:text-xs">
-          <span className="h-2 w-2 shrink-0 bg-[color:var(--accent)] shadow-[0_0_8px_var(--accent)]" />
-          <span className="truncate">{win.title}</span>
+        <div className="flex min-w-0 items-center gap-2 text-xs font-semibold text-white/95 sm:text-sm">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[color:var(--accent)] shadow-[0_0_8px_var(--accent)]" />
+          <span className="truncate tracking-wide">{win.title}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-1 bg-black/30 p-1">
+        <div className="flex shrink-0 items-center gap-1 rounded-lg bg-black/30 p-1">
           <button
             type="button"
             aria-label="Minimize"

@@ -7,11 +7,9 @@ const FILES = {
   name: "Yash Kumar",
   role: "Full Stack Developer",
   college: "AKGEC",
-  github: "@coder-Yash886",
-  skills: ["TypeScript", "Next.js", "Node.js", "FastAPI"],
-  leetcode: "280+",
+  skills: ["TypeScript", "Next.js", "Node.js"],
+  leetcode: "250+",
   codechef: "2★ (1458)",
-  mergedPRs: "30+",
 };`,
   "api.ts": `import express from "express";
 import jwt from "jsonwebtoken";
@@ -45,8 +43,8 @@ export function EditorApp() {
   const lines = FILES[active].split("\n");
 
   return (
-    <div className="flex h-full min-h-0 bg-[#120e16] font-[family-name:var(--font-mono)] text-xs sm:text-sm">
-      <aside className="hidden w-36 shrink-0 border-r border-white/10 bg-[#1a1420] p-2 sm:block md:w-44">
+    <div className="flex h-full min-h-0 bg-[#1e1e1e] font-[family-name:var(--font-mono)] text-xs sm:text-sm">
+      <aside className="hidden w-36 shrink-0 border-r border-white/10 bg-[#252526] p-2 sm:block md:w-44">
         <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-wider text-white/40">
           Explorer
         </p>
@@ -67,7 +65,7 @@ export function EditorApp() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex gap-1 overflow-x-auto border-b border-white/10 bg-[#221b2a] px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-1 overflow-x-auto border-b border-white/10 bg-[#2d2d2d] px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {(Object.keys(FILES) as FileName[]).map((file) => (
             <button
               key={file}
@@ -75,7 +73,7 @@ export function EditorApp() {
               onClick={() => setActive(file)}
               className={`shrink-0 border-b-2 px-3 py-2 text-xs ${
                 active === file
-                  ? "border-[color:var(--accent)] text-white"
+                  ? "border-[#007acc] text-white"
                   : "border-transparent text-white/50"
               }`}
             >

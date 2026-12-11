@@ -52,12 +52,11 @@ export function TopBar() {
   }, []);
 
   return (
-    <header className="pointer-events-auto absolute inset-x-0 top-0 z-50 flex h-8 items-center justify-between border-b border-[color:var(--highlight)]/20 bg-[color:var(--topbar)] px-2 font-[family-name:var(--font-mono)] text-[11px] text-[color:var(--topbar-fg)] backdrop-blur-md sm:px-3 sm:text-xs">
-      <div className="flex min-w-0 items-center gap-2 tracking-[0.22em] uppercase sm:min-w-28">
-        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center bg-[color:var(--accent)] text-[10px] font-bold text-[color:var(--accent-fg)]">
+    <header className="pointer-events-auto absolute inset-x-0 top-0 z-50 flex h-8 items-center justify-between bg-[color:var(--topbar)] px-2 text-xs text-[color:var(--topbar-fg)] backdrop-blur-md sm:px-3 sm:text-[13px]">
+      <div className="flex min-w-0 items-center gap-1.5 font-medium tracking-wide sm:min-w-28 sm:gap-2">
+        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-[color:var(--accent)] text-[10px] font-bold text-[color:var(--accent-fg)]">
           Y
         </span>
-        <span className="hidden text-[color:var(--highlight)] sm:inline">YK.SIGNAL</span>
       </div>
       <time className="absolute left-1/2 -translate-x-1/2 tabular-nums tracking-wide">
         {now}
@@ -93,7 +92,7 @@ function QuickSettingsPanel({ onClose }: { onClose: () => void }) {
   const [airplane, setAirplane] = useState(false);
 
   return (
-    <div className="quick-settings-panel absolute top-[calc(100%+8px)] right-0 z-50 w-[min(100vw-1rem,320px)] overflow-hidden rounded-[4px_18px] border border-[color:var(--highlight)]/25 bg-[#16121c] p-3 shadow-2xl">
+    <div className="quick-settings-panel absolute top-[calc(100%+8px)] right-0 z-50 w-[min(100vw-1rem,320px)] overflow-hidden rounded-2xl border border-white/10 bg-[#3d3d3d] p-3 shadow-2xl">
       {/* Header */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2 text-sm font-medium text-white">
@@ -189,7 +188,7 @@ function QuickSlider({
   ariaLabel: string;
 }) {
   return (
-    <div className="flex items-center gap-2.5 rounded-md bg-[#241c2c] px-3 py-2.5">
+    <div className="flex items-center gap-2.5 rounded-xl bg-[#4a4a4a] px-3 py-2.5">
       <span className="shrink-0 text-white/90">{icon}</span>
       <input
         type="range"
@@ -229,9 +228,9 @@ function ToggleTile({
       className={`flex h-[4.25rem] cursor-pointer items-stretch overflow-hidden rounded-2xl text-left transition-colors ${
         active
           ? "bg-[color:var(--accent)] text-white"
-            : dimmed
-            ? "bg-[#241c2c]/70 text-white/45"
-            : "bg-[#241c2c] text-white/85 hover:bg-[#2e2438]"
+          : dimmed
+            ? "bg-[#4a4a4a]/70 text-white/45"
+            : "bg-[#4a4a4a] text-white/85 hover:bg-[#525252]"
       }`}
     >
       <span className="flex min-w-0 flex-1 flex-col justify-between p-3">
