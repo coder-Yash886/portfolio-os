@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TopNav } from "./TopNav";
 import { HeroSection } from "./HeroSection";
 import { ExperienceSection } from "./ExperienceSection";
 import { ProjectsSection } from "./ProjectsSection";
@@ -43,8 +42,7 @@ export function PortfolioPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <TopNav theme={theme} onToggleTheme={toggleTheme} />
+    <div className="dotted-bg min-h-screen bg-background text-foreground">
       <SectionRail activeId={activeId} />
 
       <main className="frame-shell mx-auto max-w-4xl">

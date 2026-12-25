@@ -14,18 +14,14 @@ export function ContactAndFooter() {
   return (
     <>
       <section id="contact" aria-labelledby="contact-heading" className="frame-panel">
-        <div className="rounded-2xl border border-dashed border-[var(--frame-line)] bg-card/60 p-6 sm:p-10">
+        <div className="rounded-2xl border border-dashed border-[var(--frame-line)] bg-card/50 p-6 sm:p-10">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
             Contact
           </p>
-          <h2
-            id="contact-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-4xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Have a project or role in mind?
+          <h2 id="contact-heading" className="mt-2 text-3xl tracking-tight text-foreground sm:text-4xl">
+            <span className="font-editorial italic">Have a project in mind?</span>
             <br />
-            <span className="text-muted-foreground">Let&apos;s talk.</span>
+            <span className="font-light text-muted-foreground">Let&apos;s talk.</span>
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -70,7 +66,7 @@ export function ContactAndFooter() {
       </section>
 
       <footer className="border-t border-dashed border-[var(--frame-line)] px-4 pt-10 pb-28 text-center sm:px-9">
-        <p className="mx-auto max-w-lg text-sm italic text-muted-foreground">
+        <p className="mx-auto max-w-lg font-editorial text-xl italic text-muted-foreground">
           &ldquo;{profile.about.achievements}&rdquo;
         </p>
 

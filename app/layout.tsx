@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono, Syne } from "next/font/google";
+import { Outfit, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const body = Outfit({
@@ -7,10 +7,11 @@ const body = Outfit({
   subsets: ["latin"],
 });
 
-const display = Syne({
-  variable: "--font-display",
+const serif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const mono = JetBrains_Mono({
@@ -32,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} ${mono.variable} dark antialiased`}
+      className={`${body.variable} ${serif.variable} ${mono.variable} dark antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background text-foreground">{children}</body>

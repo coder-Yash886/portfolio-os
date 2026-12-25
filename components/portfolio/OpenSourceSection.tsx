@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useGitHubData } from "@/hooks/useGitHubData";
 import { ArrowUpRightIcon, GitHubIcon, GitPullRequestIcon } from "./Icons";
@@ -11,18 +10,10 @@ export function OpenSourceSection() {
   return (
     <section id="opensource" aria-labelledby="opensource-heading" className="frame-panel">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-dashed border-[var(--frame-line)] pb-5">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Open Source &amp; GitHub
-          </p>
-          <h2
-            id="opensource-heading"
-            className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Activity &amp; merged PRs
-          </h2>
-        </div>
+        <h2 id="opensource-heading" className="text-3xl tracking-tight text-foreground sm:text-4xl">
+          <span className="font-editorial italic">Open source</span>{" "}
+          <span className="font-light text-muted-foreground">&amp; GitHub</span>
+        </h2>
 
         <a
           href={profile.github}
@@ -38,14 +29,10 @@ export function OpenSourceSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {profile.contributions.map((contrib, idx) => (
-          <motion.article
+        {profile.contributions.map((contrib) => (
+          <article
             key={contrib.repo}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.35, delay: (idx % 4) * 0.05 }}
-            className="flex flex-col justify-between rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-foreground/25"
+            className="flex flex-col justify-between rounded-xl border border-border bg-card/60 p-5 transition-colors hover:border-foreground/25"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -88,7 +75,7 @@ export function OpenSourceSection() {
                 </a>
               ))}
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
     </section>

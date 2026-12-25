@@ -26,22 +26,17 @@ export function EducationAndStackSection() {
   return (
     <>
       <section id="education" aria-labelledby="education-heading" className="frame-panel">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Education
-        </p>
-        <h2
-          id="education-heading"
-          className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Academic background
+        <h2 id="education-heading" className="text-3xl tracking-tight text-foreground sm:text-4xl">
+          <span className="font-editorial italic">Education</span>
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-border bg-card/70 p-5 md:col-span-2">
+          <div className="rounded-xl border border-border bg-card/60 p-5 md:col-span-2">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 className="text-lg font-semibold text-foreground">{profile.college}</h3>
+                <h3 className="font-editorial text-2xl italic text-foreground">
+                  {profile.college}
+                </h3>
                 <p className="mt-0.5 text-sm text-muted-foreground">{profile.education}</p>
               </div>
               <span className="rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
@@ -64,7 +59,7 @@ export function EducationAndStackSection() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card/70 p-5">
+          <div className="rounded-xl border border-border bg-card/60 p-5">
             <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
               Problem Solving
             </p>
@@ -97,22 +92,16 @@ export function EducationAndStackSection() {
       </section>
 
       <section id="stack" aria-labelledby="stack-heading" className="frame-panel">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Tech Stack
-        </p>
-        <h2
-          id="stack-heading"
-          className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          What I build with
+        <h2 id="stack-heading" className="text-3xl tracking-tight text-foreground sm:text-4xl">
+          <span className="font-editorial italic">What I</span>{" "}
+          <span className="font-light text-muted-foreground">build with</span>
         </h2>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {STACK_GROUPS.map((group) => (
             <div
               key={group.label}
-              className="rounded-xl border border-border bg-card/60 p-5"
+              className="rounded-xl border border-border bg-card/50 p-5"
             >
               <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                 {group.label}
