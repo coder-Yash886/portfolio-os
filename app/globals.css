@@ -10,8 +10,9 @@
   --border: #e5e5e5;
   --frame-line: rgba(0, 0, 0, 0.12);
   --frame-dots: rgba(0, 0, 0, 0.25);
-  --accent: #1447e6;
-  --accent-soft: rgba(20, 71, 230, 0.1);
+  --gutter-dot: rgba(0, 0, 0, 0.12);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.1);
 }
 
 .dark {
@@ -19,13 +20,14 @@
   --foreground: #fafafa;
   --card: #121214;
   --card-foreground: #fafafa;
-  --muted: #1c1c20;
+  --muted: #18181b;
   --muted-foreground: #a1a1aa;
   --border: rgba(255, 255, 255, 0.1);
-  --frame-line: rgba(255, 255, 255, 0.12);
+  --frame-line: rgba(255, 255, 255, 0.11);
   --frame-dots: rgba(255, 255, 255, 0.25);
-  --accent: #54a2ff;
-  --accent-soft: rgba(84, 162, 255, 0.12);
+  --gutter-dot: rgba(255, 255, 255, 0.11);
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.15);
 }
 
 @theme inline {
@@ -37,7 +39,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
 }
 
@@ -61,16 +63,31 @@ body {
   color: var(--foreground);
 }
 
-.frame-panel {
-  border-top: 1px dashed var(--frame-line);
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.25rem);
-  scroll-margin-top: 5rem;
-  position: relative;
+.dotted-bg {
+  background-image: radial-gradient(var(--gutter-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 .frame-shell {
+  background: var(--background);
   border-left: 1px dashed var(--frame-line);
   border-right: 1px dashed var(--frame-line);
+}
+
+.frame-panel {
+  border-top: 1px dashed var(--frame-line);
+  padding: clamp(2.5rem, 5vw, 3.75rem) clamp(1.25rem, 3.5vw, 2.5rem);
+  scroll-margin-top: 2rem;
+  position: relative;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.dither-overlay {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.35) 1px, transparent 0);
+  background-size: 3px 3px;
 }
 
 .section-rail-link::before {
