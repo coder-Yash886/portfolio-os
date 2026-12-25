@@ -19,9 +19,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Yash Kumar — Full Stack Developer",
+  title: "Yash Kumar — Full Stack Engineer & Open Source Builder",
   description:
-    "Portfolio of Yash Kumar — Full Stack Developer, Open Source Contributor. Nexora AI, Maanak Mitra, Brain-Dock, OWASP cve-lite-cli.",
+    "Portfolio of Yash Kumar — Full Stack Developer, Backend Engineer, and Open Source Contributor. Nexora AI, Maanak Mitra, TaskFlow, OWASP cve-lite-cli.",
 };
 
 export default function RootLayout({
@@ -32,9 +32,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} ${mono.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} ${mono.variable} dark antialiased`}
+      suppressHydrationWarning
     >
-      <body className="h-full overflow-hidden">{children}</body>
+      <body className="min-h-screen bg-background text-foreground">{children}</body>
     </html>
   );
 }
