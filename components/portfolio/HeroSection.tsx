@@ -62,11 +62,11 @@ export function HeroSection() {
       </a>
 
       {/* Atmospheric dithered banner */}
-      <div className="relative h-44 w-full overflow-hidden border-b border-dashed border-[var(--frame-line)] sm:h-56">
+      <div className="relative h-52 w-full overflow-hidden border-b border-dashed border-[var(--frame-line)] sm:h-64">
         <img
           src="/wallpaper/tokyo-night.jpg"
           alt="Night city atmosphere"
-          className="h-full w-full object-cover object-center brightness-90 contrast-110"
+          className="h-full w-full object-cover object-[50%_20%] brightness-90 contrast-110"
         />
         <div className="dither-overlay absolute inset-0 opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
